@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Самандар — графический дизайнер. Посты, карусели, сторис и баннеры для медиа о кибербезопасности, технологиях и крипте.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Самандар — дизайн для кибербезопасности и технологий">
+<meta property="og:description" content="Портфолио: ORBIA, KIBERTOJ, REDBYTE, INFOSEC BLOG, KVANT, CRYPTOMAN. Посты, карусели, сторис, баннеры и обложки Reels.">
+<meta property="og:image" content="https://samandarbabanazaro.github.io/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Самандар — портфолио</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: светлая сцена с 3D-облаком работ вокруг заголовка → при скролле облако разлетается → обложки проектов → обо мне. Одна светлая тема, как в референсе. */
+:root{
+  --bg:#F3F3F0;        /* светлый, чуть тёплый серый */
+  --surface:#FFFFFF;
+  --ink:#0E0E12;
+  --muted:#6B6B73;
+  --line:#DADAD4;
+  --pill:#C9F26B;      /* салатовая пилюля из референса */
+  --red:#E5242B;       /* REDBYTE */
+  --violet:#6C4CF5;    /* KIBERTOJ */
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:100;background:var(--bg)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1240px;margin:0 auto}
+
+/* header */
+header.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:90;transition:background .3s,box-shadow .3s}
+header.top.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.right{display:flex;align-items:center;gap:10px}
+.langs{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:6px 9px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+header.top .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block}
+nav.menu{display:flex;gap:26px;font-size:14px;font-weight:500}
+nav.menu a{text-decoration:none;opacity:.75}
+nav.menu a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--pill);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;border:0;cursor:pointer}
+.pill:hover{filter:brightness(.96)}
+
+/* hero */
+.hero{height:140vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;z-index:1;pointer-events:none}
+.cloud{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.cloud .card{pointer-events:auto}
+main>section.block,footer{position:relative;z-index:1}
+.card{transition:opacity .35s;position:absolute;left:50%;top:50%;width:var(--w,150px);aspect-ratio:3/4;margin:calc(var(--w,150px)*-.667) 0 0 calc(var(--w,150px)*-.5);border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#222;box-shadow:0 18px 40px -18px rgba(14,14,18,.45);will-change:transform,filter,opacity;transform:translate3d(0,0,0) scale(.6)}
+.card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.headline{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:50;pointer-events:none}
+.headline .box{max-width:min(1000px,92vw);padding-inline:16px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,7vw,96px);line-height:.98;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.sub{max-width:440px;margin:22px auto 0;color:var(--muted);font-size:15px}
+.hint{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);z-index:55;display:flex;align-items:center;gap:10px}
+.hint span{width:1px;height:28px;background:var(--muted);display:inline-block;animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* sections */
+section.block{padding-block:110px 40px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.2vw,52px);letter-spacing:-.03em;line-height:1;margin:0}
+.sec-head p{margin:0;max-width:380px;color:var(--muted)}
+.projects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.proj{grid-column:span 3}
+.proj:nth-child(n+3){grid-column:span 2;min-height:440px} /* 2 большие + 3 поменьше */
+.proj{position:relative;display:block;text-align:left;border:0;padding:0;cursor:pointer;border-radius:22px;overflow:hidden;background:var(--c);color:#fff;min-height:520px;isolation:isolate}
+.proj .fan{position:absolute;inset:0;z-index:-1}
+.proj .fan img{position:absolute;width:40%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.proj .fan img:nth-child(1){left:8%;top:16%;transform:rotate(-9deg)}
+.proj .fan img:nth-child(2){left:30%;top:8%;transform:rotate(2deg);z-index:2}
+.proj .fan img:nth-child(3){left:52%;top:18%;transform:rotate(10deg)}
+.proj:hover .fan img:nth-child(1){transform:rotate(-14deg) translate(-14px,6px)}
+.proj:hover .fan img:nth-child(3){transform:rotate(15deg) translate(14px,6px)}
+.proj:hover .fan img:nth-child(2){transform:rotate(0) translateY(-10px)}
+.proj .meta>div{min-width:0}
+.proj .meta{position:absolute;left:0;right:0;bottom:0;padding:26px;display:flex;justify-content:space-between;align-items:end;gap:16px;background:linear-gradient(transparent,rgba(0,0,0,.55) 45%)}
+.proj h3{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.02em;margin:0;line-height:1}
+.proj .tag{font-family:var(--mono);font-size:12px;opacity:.85;margin-top:8px;letter-spacing:.04em}
+.proj .go{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:22px}
+
+.about{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:28px 48px;align-items:start}
+.me{grid-row:span 2;margin:0;border-radius:22px;overflow:hidden;background:var(--surface);aspect-ratio:4/5}
+.me img{width:100%;height:100%;object-fit:cover;display:block}
+.about>div:last-child{align-self:end}
+.about p.lead{font-family:var(--display);font-weight:500;font-size:clamp(20px,2.3vw,30px);line-height:1.3;letter-spacing:-.015em;margin:0;text-wrap:pretty}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fact{background:var(--surface);border-radius:16px;padding:18px}
+.fact b{display:block;font-family:var(--display);font-size:32px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fact span{font-size:13px;color:var(--muted)}
+.behance{display:inline-block;margin-top:20px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.behance:hover{text-decoration-thickness:3px}
+.niche{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.niche span{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+footer{padding-block:90px calc(40px + env(safe-area-inset-bottom,0px))}
+.contact{background:var(--ink);color:#fff;border-radius:26px;padding:clamp(28px,5vw,64px);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.contact h2{color:#fff;max-width:640px}
+.contact p{margin:14px 0 0;color:#B9B9C2;max-width:420px}
+.links{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.pill.big{font-size:16px;padding:14px 22px;max-width:100%;overflow-wrap:anywhere}
+.phone{display:flex;align-items:baseline;gap:12px;background:none;border:1px solid #3A3A44;color:#fff;border-radius:999px;padding:12px 22px;cursor:pointer;font-family:var(--display);font-size:18px;letter-spacing:.01em;user-select:all}
+.phone em{font-style:normal;font-family:var(--mono);font-size:11px;color:#9C9CA6;text-transform:uppercase;letter-spacing:.1em}
+.phone:hover{border-color:#fff}
+.copy{margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* project page */
+.pview{position:fixed;inset:0;z-index:120;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding-top:env(safe-area-inset-top,0px)}
+.pview .bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.pview .bar .inner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.back{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600;font-size:14px}
+.phead{padding-block:40px 30px}
+.phead .eyebrow{margin-bottom:12px}
+.phead h2{font-size:clamp(40px,8vw,110px)}
+.phead p{color:var(--muted);max-width:560px;margin:18px 0 0}
+.case{display:grid;grid-template-columns:1.2fr 1.4fr .8fr;gap:14px;margin:28px 0 0}
+.case>div{background:var(--surface);border-radius:16px;padding:18px 20px;min-width:0}
+.case dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.case dd{margin:0;font-size:15px;line-height:1.5}
+@media (max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:80px;grid-auto-flow:row dense;align-items:start}
+.tile.wide{grid-column:span 2}
+.sub-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:10px 0 18px;padding-top:30px;border-top:1px solid var(--line)}
+.sub-head h3{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.02em;margin:0}
+.sub-head span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.grid.stories{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.reels{grid-template-columns:repeat(5,minmax(0,1fr))}
+.grid.banners{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.carousel{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,calc((100% - 36px)/4));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:30px;scrollbar-width:thin}
+.grid.carousel .tile{scroll-snap-align:start;min-width:0}
+.car-nav{margin-left:auto;display:flex;gap:8px}
+.car-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px}
+.grid.banners .tile.wide{grid-column:auto}
+.grid:has(+.sub-head){padding-bottom:30px} /* горизонтальные баннеры занимают две колонки */
+.tile{border:0;padding:0;background:none;text-align:left;cursor:zoom-in;min-width:0}
+.tile img{width:100%;height:auto;background:#e4e4df;border-radius:12px;display:block;transition:transform .3s}
+.tile:hover img{transform:translateY(-4px)}
+.tile span{display:block;font-size:13px;margin-top:8px;color:var(--muted);line-height:1.35}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(243,243,240,.86);backdrop-filter:blur(16px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb .lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lb .cap{font-family:var(--mono);font-size:12px;letter-spacing:.04em;max-width:70%}
+.lb figure{margin:0;position:relative;min-height:0;overflow:hidden;touch-action:none}
+.lb figure img{position:absolute;inset:12px 0;margin:auto;max-height:calc(100% - 24px);max-width:100%;width:auto;height:auto;border-radius:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.2,.7,.2,1);cursor:zoom-in;transform-origin:center;user-select:none;-webkit-user-drag:none}
+.lb figure img.zoomed{cursor:grab;box-shadow:none}
+.lb figure img.drag{cursor:grabbing}
+.lb .nav .zm{font-family:var(--mono);font-size:20px}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.lb .nav{display:flex;justify-content:center;gap:10px}
+.lb .nav button,.x{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:18px}
+
+@media (max-width:860px){
+  nav.menu{display:none}
+  .projects{grid-template-columns:minmax(0,1fr)}
+  .proj,.proj:nth-child(n+3){grid-column:auto;min-height:420px}
+  header.top{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  header.top .inner{padding-block:12px}
+  .phone{font-size:16px;white-space:nowrap;padding:12px 18px;max-width:100%;flex-wrap:wrap}
+  .phone em{flex-basis:100%;text-align:left}
+  .pill.big{font-size:15px}
+  .lb .nav button,.x{width:52px;height:52px}
+  .car-nav{margin-left:0}
+  .right .pill{display:none}
+  .langs button{padding:7px 10px}
+  .proj{min-height:440px}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .me{grid-row:auto;max-width:420px}
+  .about>div:last-child{align-self:auto}
+  .grid,.grid.stories,.grid.reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.banners{grid-template-columns:minmax(0,1fr)}
+  .grid.carousel{grid-template-columns:none;grid-auto-columns:72%}
+}
+@media (max-width:480px){
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  .fact b{font-size:24px}
+  .proj{min-height:380px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hint span{animation:none}
+}
+</style>
+
+<header class="top wrap">
+  <div class="inner">
+    <a class="logo" href="#top"><i></i>SAMANDAR</a>
+    <nav class="menu">
+      <a href="#work" data-i18n="nav_work">Проекты</a>
+      <a href="#about" data-i18n="nav_about">Обо мне</a>
+      <a href="#contact" data-i18n="nav_contact">Контакты</a>
+    </nav>
+    <div class="right">
+      <div class="langs" role="group" aria-label="Язык" data-i18n-label="lang"><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button></div>
+      <a class="pill" href="https://t.me/samandar_babanazarov" target="_blank" rel="noopener" data-i18n="cta">Связаться ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="stage">
+      <div class="cloud" id="cloud"></div>
+      <div class="headline" id="headline">
+        <div class="box">
+          <p class="eyebrow" data-i18n="eyebrow">Самандар · графический дизайнер</p>
+          <h1 data-i18n="h1">Дизайн для кибер&shy;безопасности и&nbsp;технологий</h1>
+          <p class="sub" data-i18n="sub">Больше 3 лет делаю посты и визуал для tech-медиа. Сложные темы про хакеров, утечки и ИИ превращаю в понятные и цепляющие картинки.</p>
+        </div>
+      </div>
+      <div class="hint" id="hint"><span></span><b data-i18n="hint">листайте вниз</b></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="work">
+    <div class="inner">
+      <div class="sec-head">
+        <h2 data-i18n="work_h">Проекты</h2>
+        <p data-i18n="work_p">Посты, карусели, баннеры и обложки Reels для шести tech-, крипто- и медиа-брендов. Нажмите на обложку, чтобы открыть все работы проекта.</p>
+      </div>
+      <div class="projects" id="projects"></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="about">
+    <div class="inner about">
+      <figure class="me"><img src="img/me.webp" alt="Самандар" width="800" height="1000" loading="lazy"></figure>
+      <div>
+        <p class="eyebrow" data-i18n="about_e">Обо мне</p>
+        <p class="lead" data-i18n="about_lead">Меня зовут Самандар. Я дизайнер с опытом больше трёх лет, и моя основная ниша — кибербезопасность и технологии. Делаю обложки, карусели и посты, которые объясняют сложное с первого взгляда.</p>
+      </div>
+      <div>
+        <div class="facts">
+          <div class="fact"><b>3+</b><span data-i18n="f1">года в дизайне</span></div>
+          <div class="fact"><b>76</b><span data-i18n="f2">работ на сайте</span></div>
+          <div class="fact"><b>6</b><span data-i18n="f3">медиа-брендов</span></div>
+        </div>
+        <div class="niche" data-i18n="niche">
+          <span>Кибербезопасность</span><span>Технологии</span><span>ИИ</span><span>Карусели для Instagram</span><span>Обложки новостей</span>
+        </div>
+        <a class="behance" id="behance" href="https://www.behance.net/syomababanaz" target="_blank" rel="noopener" data-i18n="behance">Все мои проекты можно посмотреть на Behance ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap" id="contact">
+  <div class="inner">
+    <div class="contact">
+      <div>
+        <h2 data-i18n="c_h">Нужен визуал для tech-проекта?</h2>
+        <p data-i18n="c_p">Напишите мне в Telegram или позвоните, обсудим задачу и сроки.</p>
+      </div>
+      <div class="links">
+        <a class="pill big" href="https://t.me/samandar_babanazarov" target="_blank" rel="noopener">Telegram · @samandar_babanazarov ↗</a>
+        <button class="phone" id="phone" type="button" title="Скопировать номер"><span>+998 88 062 22 20</span><em id="phonehint" data-i18n="copy">копировать</em></button>
+      </div>
+    </div>
+    <div class="copy"><span data-i18n="foot1">© 2026 Самандар</span><span data-i18n="foot2">Кибербезопасность · Технологии</span></div>
+  </div>
+</footer>
+
+<div class="pview" id="pview" hidden></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Просмотр работы" data-i18n-label="view">
+  <div class="lb-top"><span class="cap" id="lbcap"></span><button class="x" id="lbx" aria-label="Закрыть" data-i18n-label="close">✕</button></div>
+  <figure><img id="lbimg" alt=""></figure>
+  <div class="nav"><button id="lbprev" aria-label="Предыдущая" data-i18n-label="prev">←</button><button id="lbnext" aria-label="Следующая" data-i18n-label="next">→</button><button id="lbout" class="zm" aria-label="Отдалить" data-i18n-label="zout">−</button><button id="lbin" class="zm" aria-label="Приблизить" data-i18n-label="zin">+</button></div>
+</div>
+
+<script>
+const W=[
+ [1,"OSINT — разведка по открытым источникам","k"],[2,"Ипотека-банк: заявление о взломе","k"],[3,"5 самых сложных сертификатов в кибербезе","k"],
+ [4,"5 секретных платформ хакеров","k"],[5,"Первый в мире вирус","k"],[6,"Биолог, написавший ransomware","k"],
+ [7,"Насколько безопасен ваш пароль?","k"],[8,"Ошибка, которая чуть не сломала интернет","k"],[9,"Хакер GTA 6 снова активен","k"],
+ [10,"SSRF: сервер против вас","k"],[11,"ИИ пытался сломать Википедию","k"],[12,"Ваши данные продаются в даркнете","k"],
+ [13,"Чтобы взломать ИИ, не нужно быть хакером","k"],[14,"Когда VPN не помогает","k"],[15,"Что хакер сделает за 3 минуты","k"],
+ [16,"Новый сайт Redbyte","r"],[17,"Глобальный киберконфликт","r"],[18,"Denuvo взломан","r"],[19,"Этика хакеров","r"],
+ [20,"Массовая кибератака в Узбекистане","k"],[21,"ИИ и зависимость нового типа","r"],[22,"Империя хакеров: $6 млрд","r"],
+ [23,"Видимая и невидимая атака","r"],[24,"Минус $282 млн в криптовалюте","r"],[25,"Взломал гигантов через обычный Wi-Fi","r"],
+ [26,"Британия конфисковала биткоины на £5,5 млрд","i"],[27,"Infosec Blog поздравляет с Днём независимости","i"],[28,"Solo Challenge от KIBERTOJ","i"],
+ [29,"США конфисковали $15 млрд в биткоинах","i"],[30,"Apple платит хакерам до $2 млн","i"],[31,"Apple выплатит пользователям Siri по $20","i"],
+ [32,"Хакеры атакуют Францию после ареста Дурова","i"],
+ [33,"ИИ теперь в каждом смартфоне","q"],[34,"Про технологии простым языком","q"],[35,"Рынок ИИ вырос на 37% за год","q"],
+ [36,"Роборука теперь чувствует","q"],[37,"Гаджет, без которого вы не можете","q"],[38,"Новый процессор в 2 раза быстрее","q"],
+ [39,"Офис теперь внутри VR-очков","q"],
+ [40,"Дроны теперь доставляют почту","q","s"],[41,"Прямой эфир: ИИ и образование","q","s"],
+ [42,"Опрос: беспроводные или проводные наушники?","q","s"],
+ [44,"Биткоин обновил рекорд","c"],[45,"Что такое блокчейн?","c"],[46,"Защитите свой кошелёк","c"],[47,"Рынок упал: без паники","c"],
+ [48,"Халвинг в 2028 году","c"],[49,"Airdrop: бесплатные токены","c"],[50,"Мошенничество: 3 признака","c"],[51,"Дайджест недели: 5 событий","c"],
+ [52,"Баннер: Toncoin +4% за день","c","b"],[53,"Баннер: 5 главных событий недели","c","b"],[54,"Баннер: стало больше бот-мошенников","c","b"],
+ [55,"Карусель 1/6: как распознать мошенника","c","k"],[56,"Карусель 2/6: «гарантированная прибыль»","c","k"],[57,"Карусель 3/6: вас торопят","c","k"],
+ [58,"Карусель 4/6: просят seed-фразу","c","k"],[59,"Карусель 5/6: неизвестная команда","c","k"],[60,"Карусель 6/6: будьте осторожны","c","k"],[43,"Новое видео: 5 ошибок при выборе смартфона","q","s"],
+ [61,"Для медиа всё в одном месте","o"],[62,"SMM, дизайн и таргет: три в одном","o"],[63,"Качественно и недорого","o"],[64,"Контент за минуты с ИИ","o"],
+ [65,"Что такое Orbia?","o","v"],[66,"Контент на неделю за 5 минут","o","v"],[67,"Три сервиса в одном","o","v"],[68,"400+ дизайнов для любой сферы","o","v"],[69,"Попробуйте бесплатно","o","v"],
+ [70,"Карусель 1/6: всё для медиа в одном месте","p","k"],[71,"Карусель 2/6: SMM, дизайн и таргет на одной платформе","p","k"],[72,"Карусель 3/6: качественно и недорого","p","k"],
+ [73,"Карусель 4/6: 400+ видов дизайна","p","k"],[74,"Карусель 5/6: контент за минуты","p","k"],[75,"Карусель 6/6: попробуйте бесплатно","p","k"],
+ [76,"Reels 1/4: что такое Orbia?","p","v"],[77,"Reels 2/4: 400+ видов дизайна","p","v"],[78,"Reels 3/4: пост за 5 минут","p","v"],[79,"Reels 4/4: попробуйте бесплатно","p","v"]
+];
+const src=(n,s)=>`img/${s}${String(n).padStart(2,"0")}.webp`;
+const P={
+ orbia2:{name:"ORBIA V2",c:"#2B1C7A",tag:"Вторая версия · пиксельный 3D и контраст",desc:"Вторая версия визуала для Orbia: карусель для ленты и обложки Reels в контрастной чёрно-светлой подаче с пиксельной 3D-графикой.",task:"Обновить подачу Orbia: сделать её строже и заметнее в ленте, сохранив узнаваемый фиолетовый цвет бренда.",did:"Чередование светлых и тёмных слайдов, пиксельные 3D-объекты, крупные заголовки с фиолетовым акцентом и кнопки-призывы. Карусель из 6 слайдов и 4 обложки Reels в одной системе.",fmt:"Карусель 4:5 и обложки Reels 9:16",items:W.filter(w=>w[2]==="p"),fan:[70,73,75]},
+ orbia:{name:"ORBIA",c:"#5B3FE0",tag:"Медиа-платформа с ИИ · светлый фиолетовый стиль",desc:"Посты и обложки Reels для Orbia — медиа-платформы, где SMM, дизайн и таргет собраны в одной подписке, а ИИ готовит контент за минуты.",task:"Объяснить новый продукт за пару секунд: что такое Orbia, почему это дешевле отдельной команды и как быстро получить готовый пост.",did:"Светлый фиолетовый стиль со стеклянными 3D-плитками, крупными заголовками с акцентным цветом и UI-карточками продукта. Единая система для постов и обложек Reels.",fmt:"Посты 4:5 и обложки Reels 9:16",items:W.filter(w=>w[2]==="o"),fan:[61,64,63]},
+ kibertoj:{name:"KIBERTOJ",c:"#2A1D6E",tag:"Технологии и кибербез · фиолетовый стиль",desc:"Посты и обложки каруселей для медиа о кибербезопасности на узбекском: разборы атак, новости и советы по защите.",task:"Объяснять сложные темы кибербезопасности на узбекском так, чтобы пост останавливал скролл и его хотелось сохранить.",did:"Единый фиолетовый стиль бренда: обложки каруселей, разборы атак, новости и советы. Яркий заголовок, 3D-сцена и понятная подача.",fmt:"Обложки каруселей и посты 3:4",items:W.filter(w=>w[2]==="k"),fan:[13,6,12]},
+ redbyte:{name:"REDBYTE",c:"#8E1116",tag:"Хакерские новости · красно-чёрный стиль",desc:"Новостные посты для кибер-медиа Redbyte: громкие взломы, утечки и истории хакеров в агрессивной красно-чёрной подаче.",task:"Подавать громкие хакерские новости быстро и так, чтобы их узнавали в ленте с первого кадра.",did:"Агрессивный красно-чёрный стиль: крупная типографика, драматичный свет, фирменные шапка и подвал на каждом посте.",fmt:"Новостные посты 3:4 и 4:5",items:W.filter(w=>w[2]==="r"),fan:[22,25,18]},
+ infosec:{name:"INFOSEC BLOG",c:"#1A0A0B",tag:"Новости инфобеза · чёрно-красный стиль",desc:"Новостные посты для Infosec Blog: крупные конфискации криптовалюты, баг-баунти, атаки хакеров и события сообщества.",task:"Сделать новости инфобеза заметными: конфискации криптовалюты, баг-баунти, атаки хакеров и события сообщества.",did:"Чёрно-красная подача с портретами и крупными цифрами, плюс праздничные и конкурсные посты для сообщества.",fmt:"Посты 4:5 и квадратные 1:1",items:W.filter(w=>w[2]==="i"),fan:[29,30,32]},
+ kvant:{name:"KVANT",c:"#0B1A7A",tag:"Tech-новости · синий неоновый стиль",desc:"Посты для kvant.uz: новости технологий простым языком — ИИ, гаджеты, процессоры, робототехника и VR.",task:"Рассказывать о технологиях простым языком: ИИ, гаджеты, процессоры, робототехника и VR.",did:"Синий неоновый стиль с 3D-объектами, инфографика с цифрами и отдельная серия сторис: анонс эфира, опрос, новое видео.",fmt:"Посты 4:5 и сторис 9:16",items:W.filter(w=>w[2]==="q"),fan:[33,38,39]},
+ cryptoman:{name:"CRYPTOMAN",c:"#0F1F08",tag:"Крипто-медиа · чёрный и неоново-зелёный",desc:"Посты для Crypto man (@cryptoman_uz): новости рынка, объяснения про блокчейн и советы по безопасности криптокошельков.",task:"Объяснять крипту новичкам и предупреждать о мошенниках, не давая финансовых советов.",did:"Чёрный и неоново-зелёный стиль с 3D-монетами и замками: посты, обучающая карусель из 6 слайдов и баннеры для Telegram-канала.",fmt:"Посты 4:5, карусель, баннеры 16:9",items:W.filter(w=>w[2]==="c"),fan:[45,48,50]}
+};
+/* ---------- языки: UZ · RU · EN ---------- */
+const T={
+ ru:{title:"Самандар — портфолио",nav_work:"Проекты",nav_about:"Обо мне",nav_contact:"Контакты",cta:"Связаться ↗",
+  eyebrow:"Самандар · графический дизайнер",h1:"Дизайн для кибер&shy;безопасности и&nbsp;технологий",
+  sub:"Больше 3 лет делаю посты и визуал для tech-медиа. Сложные темы про хакеров, утечки и ИИ превращаю в понятные и цепляющие картинки.",
+  hint:"листайте вниз",work_h:"Проекты",work_p:"Посты, карусели, баннеры и обложки Reels для шести tech-, крипто- и медиа-брендов. Нажмите на обложку, чтобы открыть все работы проекта.",
+  about_e:"Обо мне",about_lead:"Меня зовут Самандар. Я дизайнер с опытом больше трёх лет, и моя основная ниша — кибербезопасность и технологии. Делаю обложки, карусели и посты, которые объясняют сложное с первого взгляда.",
+  f1:"года в дизайне",f2:"работ на сайте",f3:"медиа-брендов",
+  niche:"<span>Кибербезопасность</span><span>Технологии</span><span>ИИ</span><span>Карусели для Instagram</span><span>Обложки новостей</span>",
+  c_h:"Нужен визуал для tech-проекта?",c_p:"Напишите мне в Telegram или позвоните, обсудим задачу и сроки.",
+  copy:"копировать",copied:"скопировано",copy_t:"Скопировать номер",foot1:"© 2026 Самандар",foot2:"Кибербезопасность · Технологии",
+  works:"работ",project:"Проект",back:"← Все проекты",task:"Задача",did:"Что я сделал",fmt:"Форматы",
+  car:"Карусель",car_f:"слайды по порядку",ban:"Баннеры для Telegram",ban_f:"формат 16:9",st:"Сторис",st_f:"формат 9:16",rl:"Обложки Reels",rl_f:"формат 9:16",
+  prev:"Назад",next:"Дальше",close:"Закрыть",zin:"Приблизить",zout:"Отдалить",view:"Просмотр работы",behance:"Все мои проекты можно посмотреть на Behance ↗",lang:"Язык"},
+ uz:{title:"Samandar — portfolio",nav_work:"Loyihalar",nav_about:"Men haqimda",nav_contact:"Aloqa",cta:"Bog'lanish ↗",
+  eyebrow:"Samandar · grafik dizayner",h1:"Kiber&shy;xavfsizlik va&nbsp;texnologiyalar uchun dizayn",
+  sub:"3 yildan ortiq tech-media uchun postlar va vizual yarataman. Xakerlar, ma'lumotlar sizib chiqishi va sun'iy intellekt haqidagi murakkab mavzularni tushunarli va e'tiborni tortadigan rasmlarga aylantiraman.",
+  hint:"pastga aylantiring",work_h:"Loyihalar",work_p:"Oltita tech, kripto va media-brend uchun postlar, karusellar, bannerlar va Reels muqovalari. Loyihaning barcha ishlarini ko'rish uchun muqovani bosing.",
+  about_e:"Men haqimda",about_lead:"Mening ismim Samandar. Dizayn sohasida 3 yildan ortiq tajribam bor, asosiy yo'nalishim — kiberxavfsizlik va texnologiyalar. Murakkab narsani bir qarashda tushuntiradigan muqovalar, karusellar va postlar yarataman.",
+  f1:"yil dizaynda",f2:"ta ish saytda",f3:"ta media-brend",
+  niche:"<span>Kiberxavfsizlik</span><span>Texnologiyalar</span><span>Sun'iy intellekt</span><span>Instagram uchun karusellar</span><span>Yangiliklar muqovalari</span>",
+  c_h:"Tech-loyihangiz uchun vizual kerakmi?",c_p:"Telegramda yozing yoki qo'ng'iroq qiling, vazifa va muddatlarni kelishib olamiz.",
+  copy:"nusxa olish",copied:"nusxa olindi",copy_t:"Raqamdan nusxa olish",foot1:"© 2026 Samandar",foot2:"Kiberxavfsizlik · Texnologiyalar",
+  works:"ta ish",project:"Loyiha",back:"← Barcha loyihalar",task:"Vazifa",did:"Nima qildim",fmt:"Formatlar",
+  car:"Karusel",car_f:"slaydlar ketma-ket",ban:"Telegram uchun bannerlar",ban_f:"16:9 format",st:"Storislar",st_f:"9:16 format",rl:"Reels muqovalari",rl_f:"9:16 format",
+  prev:"Oldingi",next:"Keyingi",close:"Yopish",zin:"Kattalashtirish",zout:"Kichraytirish",view:"Ishni ko'rish",behance:"Barcha loyihalarimni Behance'da ko'rishingiz mumkin ↗",lang:"Til"},
+ en:{title:"Samandar — portfolio",nav_work:"Projects",nav_about:"About",nav_contact:"Contact",cta:"Get in touch ↗",
+  eyebrow:"Samandar · graphic designer",h1:"Design for cyber&shy;security and&nbsp;technology",
+  sub:"For over 3 years I've made posts and visuals for tech media. I turn complex topics like hackers, data leaks and AI into clear, scroll-stopping images.",
+  hint:"scroll down",work_h:"Projects",work_p:"Posts, carousels, banners and Reels covers for six tech, crypto and media brands. Tap a cover to see all the work in that project.",
+  about_e:"About",about_lead:"I'm Samandar, a designer with more than three years of experience. My main niche is cybersecurity and technology. I make covers, carousels and posts that explain complex things at a glance.",
+  f1:"years in design",f2:"works on this site",f3:"media brands",
+  niche:"<span>Cybersecurity</span><span>Technology</span><span>AI</span><span>Instagram carousels</span><span>News covers</span>",
+  c_h:"Need visuals for a tech project?",c_p:"Message me on Telegram or call, and we'll discuss the task and timing.",
+  copy:"copy",copied:"copied",copy_t:"Copy number",foot1:"© 2026 Samandar",foot2:"Cybersecurity · Technology",
+  works:"works",project:"Project",back:"← All projects",task:"Task",did:"What I did",fmt:"Formats",
+  car:"Carousel",car_f:"slides in order",ban:"Telegram banners",ban_f:"16:9 format",st:"Stories",st_f:"9:16 format",rl:"Reels covers",rl_f:"9:16 format",
+  prev:"Previous",next:"Next",close:"Close",zin:"Zoom in",zout:"Zoom out",view:"Work preview",behance:"See all my projects on Behance ↗",lang:"Language"}
+};
+const TT={
+ uz:{61:"Media uchun hammasi bir joyda",62:"3 tasi birda: SMM, dizayn, target",63:"Sifatli. Arzon. Har oy",64:"Kontent daqiqalarda",65:"Orbia nima?",66:"1 haftalik kontent 5 daqiqada",67:"3 tasi birda",68:"400+ dizayn har bir soha uchun",69:"Bepul sinab ko'ring",70:"Karusel 1/6: media uchun hammasi bitta joyda",71:"Karusel 2/6: SMM, dizayn va target bitta platformada",72:"Karusel 3/6: sifatli va arzon",73:"Karusel 4/6: 400+ dizayn turi",74:"Karusel 5/6: kontent daqiqalarda",75:"Karusel 6/6: bepul sinab ko'ring",76:"Reels 1/4: Orbia nima?",77:"Reels 2/4: 400+ dizayn turi",78:"Reels 3/4: post 5 daqiqada",79:"Reels 4/4: bepul sinab ko'ring",1:"OSINT — ochiq manbalar razvedkasi",2:"Ipoteka bank tizimiga xakerlar hujumi",3:"Kiberxavfsizlikdagi eng qiyin 5 ta sertifikat",4:"Xakerlar yashirinadigan 5 ta maxfiy platforma",5:"Zararsiz dushman: dunyodagi ilk virus",6:"Ransomware yozgan biolog",7:"Parolingiz qanchalik xavfsiz?",8:"Internetni deyarli o'ldirgan xatolik",9:"GTA 6 xakeri yana faol",10:"SSRF: server sizga qarshi",11:"AI Wikipedia'ni buzmoqchi bo'ldi",12:"Ma'lumotlaringiz dark webda sotilmoqda",13:"AI'ni buzish uchun xaker bo'lish shart emas",14:"VPN yordam bermaganda",15:"Xaker 3 daqiqada nima qila oladi?",16:"Redbyte'ning yangi veb-sayti",17:"Global kibermojaro",18:"Denuvo buzildi",19:"Xakerlik etikasi",20:"O'zbekistonda ommaviy kiberhujum",21:"Sun'iy intellekt va yangi turdagi qaramlik",22:"Xakerlar imperiyasi: $6 mlrd",23:"Ko'rinar va ko'rinmas hujum",24:"Kriptovalyutada $282 mln yo'qotildi",25:"Oddiy Wi-Fi orqali gigantlarni buzgan xaker",26:"Britaniya £5,5 mlrd bitkoinni musodara qildi",27:"Infosec Blog Mustaqillik bayrami bilan tabriklaydi",28:"KIBERTOJ'dan Solo Challenge",29:"AQSh $15 mlrd bitkoinni musodara qildi",30:"Apple xakerlarga $2 mln gacha to'laydi",31:"Apple Siri foydalanuvchilariga $20 to'laydi",32:"Durov hibsidan keyin xakerlar Fransiyaga hujum qilmoqda",33:"Sun'iy intellekt endi har bir smartfonda",34:"Texnologiya haqida oddiy tilda",35:"AI bozori bir yilda 37% o'sdi",36:"Robot qo'li endi sezadi",37:"Bir kun ham yasholmaydigan gadjetingiz",38:"Yangi protsessor 2 barobar tezroq",39:"Ofisingiz endi ko'zoynak ichida",40:"Dronlar endi pochta tashiydi",41:"Jonli efir: sun'iy intellekt va ta'lim",42:"So'rovnoma: simsiz yoki simli quloqchin?",43:"Yangi video: smartfon tanlashda 5 ta xato",44:"Bitkoin yangi rekord o'rnatdi",45:"Blokcheyn nima?",46:"Hamyonni himoya qiling",47:"Bozor pasaydi: vahima qilmang",48:"Halving 2028-yilda",49:"Airdrop: bepul tokenlar",50:"Firibgarlik: 3 ta belgi",51:"Hafta dayjesti: 5 ta voqea",52:"Banner: Toncoin bir kunda +4%",53:"Banner: haftaning 5 ta asosiy voqeasi",54:"Banner: firibgar botlar ko'paydi",55:"Karusel 1/6: firibgarni qanday tanish mumkin",56:"Karusel 2/6: «kafolatli foyda»",57:"Karusel 3/6: shoshiltirish",58:"Karusel 4/6: seed so'rash",59:"Karusel 5/6: noma'lum jamoa",60:"Karusel 6/6: ehtiyot bo'ling"},
+ en:{61:"Everything for media in one place",62:"3 in 1: SMM, design and ads",63:"Quality and affordable",64:"Content in minutes with AI",65:"What is Orbia?",66:"A week of content in 5 minutes",67:"Three services in one",68:"400+ designs for every industry",69:"Try it for free",70:"Carousel 1/6: everything for media in one place",71:"Carousel 2/6: SMM, design and ads on one platform",72:"Carousel 3/6: quality and affordable",73:"Carousel 4/6: 400+ design types",74:"Carousel 5/6: content in minutes",75:"Carousel 6/6: try it for free",76:"Reels 1/4: what is Orbia?",77:"Reels 2/4: 400+ design types",78:"Reels 3/4: a post in 5 minutes",79:"Reels 4/4: try it for free",1:"OSINT: open-source intelligence",2:"Ipoteka Bank hacking claim",3:"The 5 hardest certifications in cybersecurity",4:"5 secret platforms hackers hide on",5:"The world's first computer virus",6:"The biologist who wrote ransomware",7:"How safe is your password?",8:"The bug that nearly broke the internet",9:"The GTA 6 hacker is active again",10:"SSRF: when the server turns on you",11:"AI tried to break Wikipedia",12:"Your data is for sale on the dark web",13:"You don't need to be a hacker to break AI",14:"When a VPN doesn't help",15:"What a hacker can do in 3 minutes",16:"Redbyte's new website",17:"A global cyber conflict",18:"Denuvo cracked",19:"Hacker ethics",20:"Mass cyberattack in Uzbekistan",21:"AI and a new kind of addiction",22:"A hacker empire: $6 billion",23:"The visible and invisible attack",24:"$282 million lost in crypto",25:"Hacked giants over ordinary Wi-Fi",26:"UK seizes £5.5 billion in bitcoin",27:"Infosec Blog's Independence Day greeting",28:"Solo Challenge by KIBERTOJ",29:"US seizes $15 billion in bitcoin",30:"Apple pays hackers up to $2 million",31:"Apple to pay Siri users $20",32:"Hackers target France after Durov's arrest",33:"AI is now in every smartphone",34:"Tech explained simply",35:"The AI market grew 37% in a year",36:"Robot hands can now feel",37:"The gadget you can't live without",38:"New processor is 2× faster",39:"Your office now fits in VR glasses",40:"Drones now deliver mail",41:"Live: AI and education",42:"Poll: wireless or wired earbuds?",43:"New video: 5 mistakes when choosing a smartphone",44:"Bitcoin hits a new record",45:"What is blockchain?",46:"Protect your wallet",47:"Market dip: don't panic",48:"Halving in 2028",49:"Airdrop: free tokens",50:"Scams: 3 warning signs",51:"Weekly digest: 5 events",52:"Banner: Toncoin +4% in a day",53:"Banner: top 5 events of the week",54:"Banner: scam bots are on the rise",55:"Carousel 1/6: how to spot a scammer",56:"Carousel 2/6: \"guaranteed profit\"",57:"Carousel 3/6: they rush you",58:"Carousel 4/6: they ask for your seed phrase",59:"Carousel 5/6: an unknown team",60:"Carousel 6/6: stay careful"}
+};
+const PD={
+ uz:{
+  orbia2:{tag:"Ikkinchi versiya · piksel 3D va kontrast",desc:"Orbia uchun vizualning ikkinchi versiyasi: lenta uchun karusel va Reels muqovalari, piksel 3D-grafikali kontrast qora-oq uslubda.",task:"Orbia taqdimotini yangilash: brendning taniqli binafsha rangini saqlagan holda uni qat'iyroq va lentada ko'zga tashlanadigan qilish.",did:"Och va qora slaydlar almashinuvi, piksel 3D-obyektlar, binafsha aksentli yirik sarlavhalar va chaqiruv tugmalari. 6 slaydli karusel va 4 ta Reels muqovasi yagona tizimda.",fmt:"4:5 karusel va 9:16 Reels muqovalari"},
+  orbia:{tag:"Sun'iy intellektli media-platforma · och binafsha uslub",desc:"Orbia uchun postlar va Reels muqovalari: SMM, dizayn va target bitta obunada jamlangan, sun'iy intellekt esa kontentni daqiqalarda tayyorlaydigan media-platforma.",task:"Yangi mahsulotni bir necha soniyada tushuntirish: Orbia nima, nega u alohida jamoadan arzon va tayyor postni qanchalik tez olish mumkin.",did:"Shishasimon 3D-plitkalar, aksent rangli yirik sarlavhalar va mahsulot UI-kartochkalari bilan och binafsha uslub. Postlar va Reels muqovalari uchun yagona tizim.",fmt:"4:5 postlar va 9:16 Reels muqovalari"},
+  kibertoj:{tag:"Texnologiya va kiberxavfsizlik · binafsha uslub",desc:"Kiberxavfsizlik haqidagi o'zbek tilidagi media uchun postlar va karusel muqovalari: hujumlar tahlili, yangiliklar va himoya bo'yicha maslahatlar.",task:"Kiberxavfsizlikning murakkab mavzularini o'zbek tilida shunday tushuntirish kerak ediki, post lentani to'xtatsin va uni saqlab qo'yish istagi tug'ilsin.",did:"Brendning yagona binafsha uslubi: karusel muqovalari, hujumlar tahlili, yangiliklar va maslahatlar. Yorqin sarlavha, 3D-sahna va tushunarli taqdimot.",fmt:"Karusel muqovalari va 3:4 postlar"},
+  redbyte:{tag:"Xakerlik yangiliklari · qizil-qora uslub",desc:"Redbyte kiber-mediasi uchun yangilik postlari: shov-shuvli buzishlar, ma'lumotlar sizib chiqishi va xakerlar hikoyalari agressiv qizil-qora uslubda.",task:"Shov-shuvli xakerlik yangiliklarini tez va lentada birinchi kadrdanoq taniladigan qilib berish.",did:"Agressiv qizil-qora uslub: yirik tipografika, dramatik yorug'lik, har bir postda brendning sarlavha va pastki qismi.",fmt:"Yangilik postlari 3:4 va 4:5"},
+  infosec:{tag:"Infoxavfsizlik yangiliklari · qora-qizil uslub",desc:"Infosec Blog uchun yangilik postlari: kriptovalyutaning yirik musodaralari, bag-baunti, xakerlar hujumlari va hamjamiyat tadbirlari.",task:"Infoxavfsizlik yangiliklarini ko'zga tashlanadigan qilish: kripto musodaralari, bag-baunti, xakerlar hujumlari va hamjamiyat tadbirlari.",did:"Portretlar va yirik raqamlar bilan qora-qizil taqdimot, shuningdek hamjamiyat uchun bayram va tanlov postlari.",fmt:"4:5 va kvadrat 1:1 postlar"},
+  kvant:{tag:"Tech-yangiliklar · ko'k neon uslub",desc:"kvant.uz uchun postlar: texnologiya yangiliklari oddiy tilda — sun'iy intellekt, gadjetlar, protsessorlar, robototexnika va VR.",task:"Texnologiyalar haqida oddiy tilda gapirish: sun'iy intellekt, gadjetlar, protsessorlar, robototexnika va VR.",did:"3D-obyektlar bilan ko'k neon uslub, raqamli infografika va alohida storislar seriyasi: efir e'loni, so'rovnoma, yangi video.",fmt:"4:5 postlar va 9:16 storislar"},
+  cryptoman:{tag:"Kripto-media · qora va neon-yashil",desc:"Crypto man (@cryptoman_uz) uchun postlar: bozor yangiliklari, blokcheyn haqida tushuntirishlar va kripto-hamyon xavfsizligi bo'yicha maslahatlar.",task:"Yangi boshlovchilarga kriptoni tushuntirish va firibgarlardan ogohlantirish, moliyaviy maslahat bermasdan.",did:"3D-tangalar va qulflar bilan qora va neon-yashil uslub: postlar, 6 slaydli o'quv karuseli va Telegram-kanal uchun bannerlar.",fmt:"4:5 postlar, karusel, 16:9 bannerlar"}},
+ en:{
+  orbia2:{tag:"Version two · pixel 3D and contrast",desc:"The second version of Orbia's visuals: a feed carousel and Reels covers in a high-contrast dark and light look with pixel 3D graphics.",task:"Refresh how Orbia looks: sharper and more noticeable in the feed, while keeping the brand's recognizable violet.",did:"Alternating light and dark slides, pixel 3D objects, bold headlines with a violet accent and call-to-action buttons. A 6-slide carousel and 4 Reels covers in one system.",fmt:"4:5 carousel and 9:16 Reels covers"},
+  orbia:{tag:"AI media platform · light violet style",desc:"Posts and Reels covers for Orbia, a media platform that bundles SMM, design and ads into one subscription, with AI that drafts content in minutes.",task:"Explain a new product in a couple of seconds: what Orbia is, why it costs less than a separate team, and how fast you get a finished post.",did:"A light violet style with glassy 3D tiles, bold headlines with an accent color and product UI cards. One system across posts and Reels covers.",fmt:"4:5 posts and 9:16 Reels covers"},
+  kibertoj:{tag:"Tech & cybersecurity · violet style",desc:"Posts and carousel covers for an Uzbek-language cybersecurity media: attack breakdowns, news and protection tips.",task:"Explain complex cybersecurity topics in Uzbek so each post stops the scroll and gets saved.",did:"A single violet brand style across carousel covers, attack breakdowns, news and tips: a bold headline, a 3D scene and a clear layout.",fmt:"Carousel covers and 3:4 posts"},
+  redbyte:{tag:"Hacker news · red and black style",desc:"News posts for the Redbyte cyber media: major hacks, data leaks and hacker stories in an aggressive red and black look.",task:"Deliver big hacker news fast, in a look people recognize in the feed from the first frame.",did:"An aggressive red and black style: large type, dramatic light, and a branded header and footer on every post.",fmt:"News posts, 3:4 and 4:5"},
+  infosec:{tag:"Infosec news · black and red style",desc:"News posts for Infosec Blog: major crypto seizures, bug bounties, hacker attacks and community events.",task:"Make infosec news stand out: crypto seizures, bug bounties, hacker attacks and community events.",did:"A black and red look with portraits and big numbers, plus holiday and contest posts for the community.",fmt:"4:5 and square 1:1 posts"},
+  kvant:{tag:"Tech news · blue neon style",desc:"Posts for kvant.uz: tech news in plain language on AI, gadgets, processors, robotics and VR.",task:"Talk about technology in plain language: AI, gadgets, processors, robotics and VR.",did:"A blue neon style with 3D objects, infographics with numbers, and a separate story series: a live stream announcement, a poll and a new video.",fmt:"4:5 posts and 9:16 stories"},
+  cryptoman:{tag:"Crypto media · black and neon green",desc:"Posts for Crypto man (@cryptoman_uz): market news, blockchain explainers and crypto wallet safety tips.",task:"Explain crypto to beginners and warn about scams without giving financial advice.",did:"A black and neon green style with 3D coins and locks: posts, a 6-slide teaching carousel and banners for the Telegram channel.",fmt:"4:5 posts, a carousel, 16:9 banners"}}
+};
+let L=(()=>{try{const s=localStorage.getItem("lang");if(T[s])return s}catch(e){}
+  const n=(navigator.language||"").slice(0,2);return n==="uz"?"uz":n==="en"?"en":"ru"})();
+const t=k=>T[L][k];
+const title=w=>L==="ru"?w[1]:(TT[L][w[0]]||w[1]);
+const pf=(id,k)=>L==="ru"?P[id][k]:PD[L][id][k];
+function applyLang(){
+  document.documentElement.lang=L;document.title=t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.innerHTML=t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-label]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.i18nLabel)));
+  document.getElementById("phone").title=t("copy_t");
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+}
+function setLang(l){L=l;try{localStorage.setItem("lang",l)}catch(e){}
+  applyLang();renderProjects();if(!pv.hidden)route();if(!lb.hidden)showLB();
+  cards.forEach((c,i)=>c.setAttribute("aria-label",title(CW[i])));size();}
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- phone copy ---------- */
+document.getElementById("phone").onclick=()=>{const h=document.getElementById("phonehint");
+  const done=()=>{h.textContent=t("copied");setTimeout(()=>h.textContent=t("copy"),1800)};
+  try{navigator.clipboard.writeText("+998880622220").then(done,()=>{const r=document.createRange();r.selectNodeContents(document.querySelector("#phone span"));getSelection().removeAllRanges();getSelection().addRange(r)})}catch(e){}
+};
+/* ---------- lightbox ---------- */
+let list=[],li=0,lastFocus=null;
+const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg"),lbcap=document.getElementById("lbcap");
+function openLB(arr,i){list=arr;li=i;lastFocus=document.activeElement;showLB();lb.hidden=false;document.getElementById("lbx").focus()}
+function showLB(){zreset();const w=list[li];lbimg.src=src(w[0],"w");lbimg.alt=title(w);lbcap.textContent=`${{k:"KIBERTOJ",r:"REDBYTE",i:"INFOSEC BLOG",q:"KVANT",c:"CRYPTOMAN",o:"ORBIA",p:"ORBIA V2"}[w[2]]} · ${title(w)}  (${li+1}/${list.length})`}
+function step(d){li=(li+d+list.length)%list.length;showLB()}
+function closeLB(){lb.hidden=true;lastFocus&&lastFocus.focus()}
+document.getElementById("lbx").onclick=closeLB;
+document.getElementById("lbprev").onclick=()=>step(-1);
+document.getElementById("lbnext").onclick=()=>step(1);
+lb.addEventListener("click",e=>{if(e.target===lb||(e.target.tagName==="FIGURE"&&Z.s===1))closeLB()});
+/* ---------- zoom: колесо, щипок, двойной клик, кнопки +/−, перетаскивание ---------- */
+const Z={s:1,x:0,y:0};let pinched=false;
+const fig=lbimg.parentNode;
+function zapply(){if(Z.s<=1){Z.s=1;Z.x=0;Z.y=0}
+  const mx=Math.max(0,(lbimg.offsetWidth*Z.s-fig.clientWidth)/2),my=Math.max(0,(lbimg.offsetHeight*Z.s-fig.clientHeight)/2);
+  Z.x=Math.min(mx,Math.max(-mx,Z.x));Z.y=Math.min(my,Math.max(-my,Z.y));
+  lbimg.style.transform=Z.s===1?"":`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`;lbimg.classList.toggle("zoomed",Z.s>1)}
+function zreset(){Z.s=1;Z.x=0;Z.y=0;lbimg.style.transform="";lbimg.classList.remove("zoomed")}
+function zoomAt(ns,cx,cy){ns=Math.min(5,Math.max(1,ns));const r=fig.getBoundingClientRect();
+  const px=(cx??r.left+r.width/2)-(r.left+r.width/2),py=(cy??r.top+r.height/2)-(r.top+r.height/2);
+  const k=ns/Z.s;Z.x=px-(px-Z.x)*k;Z.y=py-(py-Z.y)*k;Z.s=ns;zapply()}
+document.getElementById("lbin").onclick=()=>zoomAt(Z.s*1.5);
+document.getElementById("lbout").onclick=()=>zoomAt(Z.s/1.5);
+fig.addEventListener("wheel",e=>{e.preventDefault();zoomAt(Z.s*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0025)),e.clientX,e.clientY)},{passive:false});
+lbimg.addEventListener("dblclick",e=>{e.preventDefault();Z.s>1?zoomAt(1):zoomAt(2.5,e.clientX,e.clientY)});
+const ptr=new Map();let last=null,pd=0,ps=1,tapT=0,moved=false;
+fig.addEventListener("pointerdown",e=>{if(e.target!==lbimg)return;fig.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+  if(ptr.size===2){const [a,b]=[...ptr.values()];pd=Math.hypot(a.x-b.x,a.y-b.y);ps=Z.s;pinched=true}
+  last={x:e.clientX,y:e.clientY};if(Z.s>1)lbimg.classList.add("drag")});
+fig.addEventListener("pointermove",e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptr.size===2){const [a,b]=[...ptr.values()];zoomAt(ps*Math.hypot(a.x-b.x,a.y-b.y)/pd,(a.x+b.x)/2,(a.y+b.y)/2);moved=true;return}
+  if(Z.s>1&&last){Z.x+=e.clientX-last.x;Z.y+=e.clientY-last.y;last={x:e.clientX,y:e.clientY};zapply();moved=true}});
+const pup=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);lbimg.classList.remove("drag");
+  if(ptr.size===1){last={...[...ptr.values()][0]}}else last=null;
+  if(e.pointerType==="touch"&&!moved&&!ptr.size&&!pinched){const n=Date.now();if(n-tapT<300){Z.s>1?zoomAt(1):zoomAt(2.5,e.clientX,e.clientY);tapT=0}else tapT=n}};
+fig.addEventListener("pointerup",pup);fig.addEventListener("pointercancel",pup);
+addEventListener("resize",()=>{if(!lb.hidden)zapply()});
+/* свайп в просмотре: влево/вправо листает, вниз закрывает */
+let sx=0,sy=0;
+lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+lb.addEventListener("touchend",e=>{if(Z.s>1||e.touches.length||pinched){if(!e.touches.length)pinched=false;return}const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))closeLB();},{passive:true});
+addEventListener("scroll",()=>document.querySelector("header.top").classList.toggle("solid",scrollY>40),{passive:true});
+addEventListener("keydown",e=>{
+  if(!lb.hidden){if(e.key==="+"||e.key==="=")zoomAt(Z.s*1.5);if(e.key==="-")zoomAt(Z.s/1.5);if(e.key==="Escape")closeLB();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);return}
+  if(!pv.hidden&&e.key==="Escape")location.hash="work";
+});
+
+/* ---------- projects ---------- */
+const pj=document.getElementById("projects");
+function renderProjects(){pj.innerHTML="";
+for(const [id,p] of Object.entries(P)){
+  const b=document.createElement("button");b.className="proj";b.style.setProperty("--c",p.c);
+  b.innerHTML=`<div class="fan">${p.fan.map(n=>`<img src="${src(n,"w")}" alt="" loading="lazy">`).join("")}</div>
+  <div class="meta"><div><h3>${p.name}</h3><div class="tag">${p.items.length} ${t("works")} · ${pf(id,"tag")}</div></div><span class="go">→</span></div>`;
+  b.onclick=()=>{location.hash=id};
+  pj.appendChild(b);
+}}
+renderProjects();
+const pv=document.getElementById("pview");
+let scrollBefore=0;
+const block=(p,k,hd,f,cls)=>{const n=p.items.filter(w=>w[3]===k).length;
+  return n?`<div class="sub-head"><h3>${hd}</h3><span>${n} · ${f}</span>${k==="k"?`<span class="car-nav"><button type="button" class="car-btn" data-d="-1" aria-label="${t("prev")}">←</button><button type="button" class="car-btn" data-d="1" aria-label="${t("next")}">→</button></span>`:""}</div><div class="grid ${cls}">${p.items.map((w,i)=>w[3]===k?tile(w,i):"").join("")}</div>`:""};
+const tile=(w,i)=>`<button class="tile" data-i="${i}"><img src="${src(w[0],"w")}" alt="${title(w)}" loading="lazy" onload="if(this.naturalWidth/this.naturalHeight>1.2)this.parentNode.classList.add('wide')"><span>${title(w)}</span></button>`;
+function route(){
+  const id=location.hash.slice(1),p=P[id];
+  if(!p){if(!pv.hidden){pv.hidden=true;document.body.style.overflow="";scrollTo(0,scrollBefore)}return}
+  if(pv.hidden)scrollBefore=scrollY;
+  pv.innerHTML=`<div class="bar wrap"><div class="inner"><button class="back" id="back">${t("back")}</button><span class="logo"><i style="background:${p.c}"></i>${p.name}</span></div></div>
+  <div class="wrap"><div class="inner"><div class="phead"><p class="eyebrow">${t("project")} · ${p.items.length} ${t("works")}</p><h2>${p.name}</h2><p>${pf(id,"desc")}</p><dl class="case"><div><dt>${t("task")}</dt><dd>${pf(id,"task")}</dd></div><div><dt>${t("did")}</dt><dd>${pf(id,"did")}</dd></div><div><dt>${t("fmt")}</dt><dd>${pf(id,"fmt")}</dd></div></dl></div>
+  <div class="grid">${p.items.map((w,i)=>w[3]?"":tile(w,i)).join("")}</div>
+  ${block(p,"k",t("car"),t("car_f"),"carousel")}${block(p,"b",t("ban"),t("ban_f"),"banners")}${block(p,"s",t("st"),t("st_f"),"stories")}${block(p,"v",t("rl"),t("rl_f"),"stories reels")}</div></div>`;
+  pv.hidden=false;pv.scrollTop=0;document.body.style.overflow="hidden";
+  pv.querySelector("#back").onclick=()=>{location.hash="work"};
+  pv.querySelectorAll(".tile").forEach(t=>t.onclick=()=>openLB(p.items,+t.dataset.i));
+  const car=pv.querySelector(".grid.carousel");
+  if(car){const go=d=>{const w=car.querySelector(".tile").offsetWidth+12;car.scrollBy({left:d*w,behavior:reduce?"auto":"smooth"})};
+    pv.querySelectorAll(".car-btn").forEach(b=>b.onclick=()=>go(+b.dataset.d));
+    car.tabIndex=0;car.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});}
+}
+addEventListener("hashchange",route);route();
+
+/* ---------- 3D cloud ---------- */
+const cloud=document.getElementById("cloud"),hero=document.getElementById("hero"),head=document.getElementById("headline"),hint=document.getElementById("hint");
+const CW=W.filter(w=>!w[3]),N=CW.length,golden=Math.PI*(3-Math.sqrt(5));
+const pts=CW.map((w,i)=>{const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=i*golden;return{x:Math.cos(t)*r,y,z:Math.sin(t)*r}});
+const cards=CW.map((w,i)=>{
+  const b=document.createElement("button");b.className="card";b.setAttribute("aria-label",title(w));
+  b.innerHTML=`<img src="${src(w[0],"t")}" alt="" decoding="async">`;
+  b.onclick=()=>openLB(CW,i);
+  cloud.appendChild(b);return b;
+});
+let rot=0.6,rz=0,tx=0,ty=0,mx=0,my=0,vw=innerWidth,vh=innerHeight;
+let box={l:0,r:0,t:0,b:0},cw=150;
+function size(){vw=innerWidth;vh=innerHeight;cw=vw<600?Math.max(78,vw*.21):Math.min(170,Math.max(120,vw*.1));cloud.style.setProperty("--w",cw+"px");
+  const hb=head.querySelector(".box").getBoundingClientRect(),sb=hero.querySelector(".stage").getBoundingClientRect();
+  box={l:hb.left-sb.left-vw/2,r:hb.right-sb.left-vw/2,t:hb.top-sb.top-vh/2,b:hb.bottom-sb.top-vh/2}}
+size();addEventListener("resize",size);document.fonts&&document.fonts.ready.then(size);
+addEventListener("pointermove",e=>{mx=(e.clientX/vw-.5);my=(e.clientY/vh-.5)});
+function frame(){
+  const r=hero.getBoundingClientRect(),span=Math.max(1,hero.offsetHeight-vh);
+  const p=Math.min(1,Math.max(0,-r.top/span));
+  if(!reduce){rot+=0.0042;rz+=0.0016;} /* вращение в глубину + медленный оборот вокруг заголовка, чтобы двигались все карточки */
+  const fadeAll=Math.max(0,Math.min(1,1-(scrollY-span*.5)/(span*.5+vh*1.2)));
+  cloud.style.visibility=fadeAll<=0?"hidden":"visible";
+  tx+=(my*0.5-tx)*.05;ty+=(mx*0.6-ty)*.05;
+  const mob=vw<600,RX=(mob?vw*.5:Math.min(vw*.42,620))*(1+p*.45),RY=(mob?vh*.46:Math.min(vh*.38,340))*(1+p*.3);
+  const ca=Math.cos(rot+ty),sa=Math.sin(rot+ty),cb=Math.cos(.25+tx),sb=Math.sin(.25+tx),cz=Math.cos(rz),sz=Math.sin(rz);
+  for(let i=0;i<N;i++){
+    const q=pts[i];let x=q.x*ca-q.z*sa,z=q.x*sa+q.z*ca,y=q.y*cb-z*sb;z=q.y*sb+z*cb;
+    {const x2=x*cz-y*sz;y=x*sz+y*cz;x=x2;}
+    const rr=Math.hypot(x,y)||1e-3,k=(.62+.45*rr)/rr;x*=k;y*=k; /* кольцо: центр под заголовком остаётся свободным */
+    const d=(z+1)/2,s=(.5+.7*d)*(1+p*.4);
+    const px=x*RX,py=y*RY,hw=cw*s*.35,hh=cw*s*.45;
+    const inside=p<.5&&px+hw>box.l&&px-hw<box.r&&py+hh>box.t&&py-hh<box.b;
+    const blur=vw<600?0:(1-d)*(1-d)*7;
+    const c=cards[i];
+    c.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) scale(${s.toFixed(3)})`;
+    const fb=blur+(1-fadeAll)*10;
+    c.style.filter=fb>.3?`blur(${fb.toFixed(1)}px)`:"none";
+    /* облако не обрезается: оно закреплено за страницей и «испаряется», пока снизу поднимаются проекты */
+    const fade=fadeAll;
+    const op=(.35+.65*d)*(1-p*.35)*fade;
+    c.style.opacity=(inside?Math.min(op,.16):op).toFixed(2);
+    c.style.zIndex=!inside&&d>.62?60+Math.round(d*40):Math.round(d*40);
+  }
+  head.style.opacity=(1-p*1.6).toFixed(2);
+  head.style.transform=`translateY(${(-p*90).toFixed(1)}px) scale(${(1-p*.15).toFixed(3)})`;
+  hint.style.opacity=(1-p*4).toFixed(2);
+  requestAnimationFrame(frame);
+}
+frame();
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+applyLang();
+</script>
+</body></html>
