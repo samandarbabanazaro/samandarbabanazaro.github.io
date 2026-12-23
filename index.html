@@ -2,8 +2,6 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>window.__errs=[];addEventListener("error",function(e){var m=(e.message||(e.target&&e.target.src)||"error")+" @"+(e.lineno||"")+":"+(e.colno||"");window.__errs.push(m);var b=document.getElementById("__diag");if(!b){b=document.createElement("div");b.id="__diag";b.style.cssText="position:fixed;left:8px;bottom:8px;z-index:99999;max-width:90vw;background:#c00;color:#fff;font:12px/1.4 monospace;padding:8px 10px;border-radius:6px;white-space:pre-wrap";(document.body||document.documentElement).appendChild(b)}b.textContent="JS: "+window.__errs.join("\n")},true);</script>
-<noscript><div style="position:fixed;left:8px;bottom:8px;z-index:99999;background:#c00;color:#fff;font:14px sans-serif;padding:8px 10px;border-radius:6px">JavaScript отключён в браузере</div></noscript>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Самандар — графический дизайнер. Посты, карусели, сторис и баннеры для медиа о кибербезопасности, технологиях и крипте.">
@@ -516,13 +514,15 @@ function size(){vw=innerWidth;vh=innerHeight;cw=vw<600?Math.max(78,vw*.21):Math.
   box={l:hb.left-sb.left-vw/2,r:hb.right-sb.left-vw/2,t:hb.top-sb.top-vh/2,b:hb.bottom-sb.top-vh/2}}
 size();addEventListener("resize",size);document.fonts&&document.fonts.ready.then(size);
 addEventListener("pointermove",e=>{mx=(e.clientX/vw-.5);my=(e.clientY/vh-.5)});
-function frame(){
+let lastT=0;
+function frame(now){
+  now=now||performance.now();const dt=lastT?Math.min(.1,(now-lastT)/1000):1/60;lastT=now;
   const r=hero.getBoundingClientRect(),span=Math.max(1,hero.offsetHeight-vh);
   const p=Math.min(1,Math.max(0,-r.top/span));
-  if(!reduce){rot+=0.0042;rz+=0.0016;} /* вращение в глубину + медленный оборот вокруг заголовка, чтобы двигались все карточки */
+  if(!reduce){rot+=0.13*dt;rz+=0.05*dt;} /* вращение в глубину + медленный оборот вокруг заголовка, чтобы двигались все карточки */
   const fadeAll=Math.max(0,Math.min(1,1-(scrollY-span*.5)/(span*.5+vh*1.2)));
   cloud.style.visibility=fadeAll<=0?"hidden":"visible";
-  tx+=(my*0.5-tx)*.05;ty+=(mx*0.6-ty)*.05;
+  const ease=1-Math.pow(.95,dt*60);tx+=(my*0.5-tx)*ease;ty+=(mx*0.6-ty)*ease;
   const mob=vw<600,RX=(mob?vw*.5:Math.min(vw*.42,620))*(1+p*.45),RY=(mob?vh*.46:Math.min(vh*.38,340))*(1+p*.3);
   const ca=Math.cos(rot+ty),sa=Math.sin(rot+ty),cb=Math.cos(.25+tx),sb=Math.sin(.25+tx),cz=Math.cos(rz),sz=Math.sin(rz);
   for(let i=0;i<N;i++){
