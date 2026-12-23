@@ -293,6 +293,7 @@ footer{padding-block:90px calc(40px + env(safe-area-inset-bottom,0px))}
 </div>
 
 <script>
+(()=>{"use strict";
 const W=[
  [1,"OSINT — разведка по открытым источникам","k"],[2,"Ипотека-банк: заявление о взломе","k"],[3,"5 самых сложных сертификатов в кибербезе","k"],
  [4,"5 секретных платформ хакеров","k"],[5,"Первый в мире вирус","k"],[6,"Биолог, написавший ransomware","k"],
@@ -550,5 +551,6 @@ function frame(){
 frame();
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 applyLang();
+})();
 </script>
 </body></html>
