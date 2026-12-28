@@ -170,9 +170,13 @@ footer{padding-block:90px calc(40px + env(safe-area-inset-bottom,0px))}
 .reel b{display:block;margin-top:12px;font-weight:600;font-size:15px;line-height:1.25}
 .reel small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
 .reel.on .pl{opacity:0}
+.rsub{margin:64px 0 24px;scroll-margin-top:64px}
+.rgrid.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rgrid.wide .ph{aspect-ratio:16/9}
 @media (hover:hover){.reel:hover .ph{transform:translateY(-6px);box-shadow:0 28px 44px -22px rgba(14,14,18,.65)}}
 .lb.rv figure{overflow:visible;display:grid;place-items:center;touch-action:pan-y;container-type:size}
 .rv .scr{position:relative;width:min(100cqw,56.25cqh,540px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.rv .scr.wide{width:min(100cqw,177.78cqh,1280px);aspect-ratio:16/9}
 .rv video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
 .rv .big{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:var(--pill);display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
 .rv .big::before{content:"";border-left:22px solid var(--ink);border-block:14px solid transparent;margin-left:6px}
@@ -216,6 +220,8 @@ footer{padding-block:90px calc(40px + env(safe-area-inset-bottom,0px))}
   .grid,.grid.stories,.grid.reels{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid.banners{grid-template-columns:minmax(0,1fr)}
   .rgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+  .rsub{margin-top:44px}
+  .rgrid.wide{grid-template-columns:minmax(0,1fr)}
   .reel .ph{border-radius:12px}
   .reel .pl{width:28px;height:28px;right:7px;bottom:7px}
   .reel .pl::before{border-left-width:9px;border-block-width:6px}
@@ -282,6 +288,8 @@ footer{padding-block:90px calc(40px + env(safe-area-inset-bottom,0px))}
         <p data-i18n="reels_p">18 рилсов-концептов для известных компаний Узбекистана. Сделаны по моей инициативе. Нажмите на любой, чтобы посмотреть со звуком.</p>
       </div>
       <div class="rgrid" id="rgrid"></div>
+      <div class="sub-head rsub" id="orbia-video"><h3 data-i18n="orb_h">Видео для Orbia</h3><span data-i18n="orb_f">3 ролика · формат 16:9</span></div>
+      <div class="rgrid wide" id="ogrid"></div>
     </div>
   </section>
 
@@ -295,7 +303,7 @@ footer{padding-block:90px calc(40px + env(safe-area-inset-bottom,0px))}
       <div>
         <div class="facts">
           <div class="fact"><b>3+</b><span data-i18n="f1">года в дизайне</span></div>
-          <div class="fact"><b>97</b><span data-i18n="f2">работ на сайте</span></div>
+          <div class="fact"><b>100</b><span data-i18n="f2">работ на сайте</span></div>
           <div class="fact"><b>6</b><span data-i18n="f3">медиа-брендов</span></div>
         </div>
         <div class="niche" data-i18n="niche">
@@ -330,7 +338,7 @@ footer{padding-block:90px calc(40px + env(safe-area-inset-bottom,0px))}
   <div class="nav"><button id="lbprev" aria-label="Предыдущая" data-i18n-label="prev">←</button><button id="lbnext" aria-label="Следующая" data-i18n-label="next">→</button><button id="lbout" class="zm" aria-label="Отдалить" data-i18n-label="zout">−</button><button id="lbin" class="zm" aria-label="Приблизить" data-i18n-label="zin">+</button></div>
 </div>
 
-<div class="lb rv" id="rv" hidden role="dialog" aria-modal="true" aria-label="Просмотр рилса" data-i18n-label="reel_view">
+<div class="lb rv" id="rv" hidden role="dialog" aria-modal="true" aria-label="Просмотр видео" data-i18n-label="reel_view">
   <div class="lb-top"><span class="cap" id="rvcap"></span><button class="x" id="rvx" aria-label="Закрыть" data-i18n-label="close">✕</button></div>
   <figure><div class="scr" id="rvscr"><video id="rvv" playsinline loop preload="auto"></video><span class="big"></span><input class="seek" id="rvs" type="range" min="0" max="1000" value="0" aria-label="Перемотка" data-i18n-label="seek"></div></figure>
   <div class="nav"><button id="rvprev" aria-label="Предыдущая" data-i18n-label="prev">←</button><button id="rvm"></button><button id="rvnext" aria-label="Следующая" data-i18n-label="next">→</button></div>
@@ -378,7 +386,7 @@ const P={
 };
 /* ---------- языки: UZ · RU · EN ---------- */
 const T={
- ru:{title:"Самандар — портфолио",nav_work:"Проекты",nav_about:"Обо мне",nav_reels:"Рилсы",reels_h:"Анимация логотипов",reels_p:"18 рилсов-концептов для известных компаний Узбекистана. Сделаны по моей инициативе. Нажмите на любой, чтобы посмотреть со звуком.",reel_view:"Просмотр рилса",seek:"Перемотка",snd_on:"Включить звук",snd_off:"Выключить звук",nav_contact:"Контакты",cta:"Связаться ↗",
+ ru:{title:"Самандар — портфолио",nav_work:"Проекты",nav_about:"Обо мне",nav_reels:"Рилсы",reels_h:"Анимация логотипов",reels_p:"18 рилсов-концептов для известных компаний Узбекистана. Сделаны по моей инициативе. Нажмите на любой, чтобы посмотреть со звуком.",orb_h:"Видео для Orbia",orb_f:"3 ролика · формат 16:9",reel_view:"Просмотр видео",seek:"Перемотка",snd_on:"Включить звук",snd_off:"Выключить звук",nav_contact:"Контакты",cta:"Связаться ↗",
   eyebrow:"Самандар · графический дизайнер",h1:"Дизайн для медиа и&nbsp;технологий",
   sub:"Больше 3 лет делаю посты и визуал для tech-медиа. Сложные темы про хакеров, утечки и ИИ превращаю в понятные и цепляющие картинки.",
   hint:"листайте вниз",work_h:"Проекты",work_p:"Посты, карусели, баннеры и обложки Reels для шести tech-, крипто- и медиа-брендов. Нажмите на обложку, чтобы открыть все работы проекта.",
@@ -390,7 +398,7 @@ const T={
   works:"работ",project:"Проект",back:"← Все проекты",task:"Задача",did:"Что я сделал",fmt:"Форматы",
   car:"Карусель",car_f:"слайды по порядку",ban:"Баннеры для Telegram",ban_f:"формат 16:9",st:"Сторис",st_f:"формат 9:16",rl:"Обложки Reels",rl_f:"формат 9:16",
   prev:"Назад",next:"Дальше",close:"Закрыть",zin:"Приблизить",zout:"Отдалить",view:"Просмотр работы",behance:"Все мои проекты можно посмотреть на Behance ↗",lang:"Язык"},
- uz:{title:"Samandar — portfolio",nav_work:"Loyihalar",nav_about:"Men haqimda",nav_reels:"Reels",reels_h:"Logo animatsiyalari",reels_p:"O'zbekistonning taniqli kompaniyalari uchun 18 ta konsept-rils. O'z tashabbusim bilan yaratganman. Ovozi bilan ko'rish uchun istalganini bosing.",reel_view:"Rilsni ko'rish",seek:"Oldinga yoki orqaga o'tkazish",snd_on:"Ovozni yoqish",snd_off:"Ovozni o'chirish",nav_contact:"Aloqa",cta:"Bog'lanish ↗",
+ uz:{title:"Samandar — portfolio",nav_work:"Loyihalar",nav_about:"Men haqimda",nav_reels:"Reels",reels_h:"Logo animatsiyalari",reels_p:"O'zbekistonning taniqli kompaniyalari uchun 18 ta konsept-rils. O'z tashabbusim bilan yaratganman. Ovozi bilan ko'rish uchun istalganini bosing.",orb_h:"Orbia uchun videolar",orb_f:"3 ta video · 16:9 format",reel_view:"Videoni ko'rish",seek:"Oldinga yoki orqaga o'tkazish",snd_on:"Ovozni yoqish",snd_off:"Ovozni o'chirish",nav_contact:"Aloqa",cta:"Bog'lanish ↗",
   eyebrow:"Samandar · grafik dizayner",h1:"Media va&nbsp;texnologiyalar uchun dizayn",
   sub:"3 yildan ortiq tech-media uchun postlar va vizual yarataman. Xakerlar, ma'lumotlar sizib chiqishi va sun'iy intellekt haqidagi murakkab mavzularni tushunarli va e'tiborni tortadigan rasmlarga aylantiraman.",
   hint:"pastga aylantiring",work_h:"Loyihalar",work_p:"Oltita tech, kripto va media-brend uchun postlar, karusellar, bannerlar va Reels muqovalari. Loyihaning barcha ishlarini ko'rish uchun muqovani bosing.",
@@ -402,7 +410,7 @@ const T={
   works:"ta ish",project:"Loyiha",back:"← Barcha loyihalar",task:"Vazifa",did:"Nima qildim",fmt:"Formatlar",
   car:"Karusel",car_f:"slaydlar ketma-ket",ban:"Telegram uchun bannerlar",ban_f:"16:9 format",st:"Storislar",st_f:"9:16 format",rl:"Reels muqovalari",rl_f:"9:16 format",
   prev:"Oldingi",next:"Keyingi",close:"Yopish",zin:"Kattalashtirish",zout:"Kichraytirish",view:"Ishni ko'rish",behance:"Barcha loyihalarimni Behance'da ko'rishingiz mumkin ↗",lang:"Til"},
- en:{title:"Samandar — portfolio",nav_work:"Projects",nav_about:"About",nav_reels:"Reels",reels_h:"Logo animation",reels_p:"18 concept reels for well-known companies in Uzbekistan, made on my own initiative. Tap any of them to watch with sound.",reel_view:"Reel preview",seek:"Seek",snd_on:"Turn sound on",snd_off:"Turn sound off",nav_contact:"Contact",cta:"Get in touch ↗",
+ en:{title:"Samandar — portfolio",nav_work:"Projects",nav_about:"About",nav_reels:"Reels",reels_h:"Logo animation",reels_p:"18 concept reels for well-known companies in Uzbekistan, made on my own initiative. Tap any of them to watch with sound.",orb_h:"Videos for Orbia",orb_f:"3 videos · 16:9 format",reel_view:"Video preview",seek:"Seek",snd_on:"Turn sound on",snd_off:"Turn sound off",nav_contact:"Contact",cta:"Get in touch ↗",
   eyebrow:"Samandar · graphic designer",h1:"Design for media and&nbsp;technology",
   sub:"For over 3 years I've made posts and visuals for tech media. I turn complex topics like hackers, data leaks and AI into clear, scroll-stopping images.",
   hint:"scroll down",work_h:"Projects",work_p:"Posts, carousels, banners and Reels covers for six tech, crypto and media brands. Tap a cover to see all the work in that project.",
@@ -548,12 +556,15 @@ const C={food:["Фастфуд","Fastfud","Fast food"],air:["Авиакомпа�
 const R=[["evos","Evos","food"],["airways","Uzbekistan Airways","air"],["uzauto","UzAuto Motors","car"],["payme","Payme","pay"],["amirsoy","Amirsoy","ski"],["tcmall","Tashkent City Mall","mall"],
  ["artel","Artel","home"],["uzumbank","Uzum Bank","bank"],["nrgbi","NRG BI","build"],["korzinka","Korzinka","shop"],["centralasian","Central Asian University","uni"],["kapitalbank","Kapitalbank","bank"],
  ["uztelecom","Uztelecom","tel"],["apexbank","Apex Bank","bank"],["xalqbanki","Xalq Banki","bank"],["hamkorbank","Hamkorbank","bank"],["ipakyoli","Ipak Yuli Bank","bank"],["ipotekabank","Ipoteka Bank","bank"]];
-const cat=x=>C[x[2]][{ru:0,uz:1,en:2}[L]];
-const rg=document.getElementById("rgrid"),canHover=matchMedia("(hover:hover)").matches;
-function renderReels(){rg.innerHTML="";R.forEach((x,i)=>{
+const O=[["orbia-astro",["3D-шоурил с космонавтами","Kosmonavtlar bilan 3D shouril","3D showreel with astronauts"],"0:26"],["orbia-cosmos",["Экипаж Orbia","Orbia ekipaji","The Orbia crew"],"0:28"],["orbia-art",["Коллаж в стиле старинных картин","Qadimiy rasmlar uslubidagi kollaj","Collage in the style of old paintings"],"0:35"]];
+const lg=a=>a[{ru:0,uz:1,en:2}[L]];
+const cat=x=>C[x[2]]?lg(C[x[2]]):x[2],nm=x=>Array.isArray(x[1])?lg(x[1]):x[1];
+const canHover=matchMedia("(hover:hover)").matches;
+function renderReels(){fillReels(document.getElementById("rgrid"),R,540,960);fillReels(document.getElementById("ogrid"),O,960,540)}
+function fillReels(rg,A,w,h){rg.innerHTML="";A.forEach((x,i)=>{
   const b=document.createElement("button");b.type="button";b.className="reel";
-  b.innerHTML=`<span class="ph"><img src="reels/${x[0]}.webp" alt="" width="540" height="960" loading="lazy"><span class="pl"></span></span><b>${x[1]}</b><small>${cat(x)}</small>`;
-  b.onclick=()=>openRV(i);
+  b.innerHTML=`<span class="ph"><img src="reels/${x[0]}.webp" alt="" width="${w}" height="${h}" loading="lazy"><span class="pl"></span></span><b>${nm(x)}</b><small>${cat(x)}</small>`;
+  b.onclick=()=>openRV(A,i,b);
   if(canHover&&!reduce){let tm,v; /* наведение: тихое превью */
     b.onmouseenter=()=>{tm=setTimeout(()=>{v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.src=`reels/${x[0]}.mp4`;v.style.opacity=0;
       v.onplaying=()=>{v.style.opacity=1;b.classList.add("on")};b.querySelector("img").after(v);v.play().catch(()=>{})},180)};
@@ -561,14 +572,14 @@ function renderReels(){rg.innerHTML="";R.forEach((x,i)=>{
   rg.appendChild(b);
 })}
 const rv=document.getElementById("rv"),rvv=document.getElementById("rvv"),rvs=document.getElementById("rvs"),rvm=document.getElementById("rvm"),rvscr=document.getElementById("rvscr");
-let ri=0,rFocus=null;
+let RL=R,ri=0,rFocus=null;
 const ICO=m=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${m?'<path d="m17 9 5 6m0-6-5 6"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'}</svg>`;
-function capRV(){const x=R[ri];document.getElementById("rvcap").textContent=`${x[1]} · ${cat(x)}  (${ri+1}/${R.length})`;rvm.innerHTML=ICO(rvv.muted);rvm.setAttribute("aria-label",t(rvv.muted?"snd_on":"snd_off"))}
+function capRV(){const x=RL[ri];document.getElementById("rvcap").textContent=`${RL===O?"ORBIA · ":""}${nm(x)} · ${cat(x)}  (${ri+1}/${RL.length})`;rvm.innerHTML=ICO(rvv.muted);rvm.setAttribute("aria-label",t(rvv.muted?"snd_on":"snd_off"))}
 function playRV(){rvv.play().catch(e=>{if(e.name==="NotAllowedError"&&!rvv.muted){rvv.muted=true;rvv.play().catch(()=>{})}})}
-function showRV(){const x=R[ri];rvscr.classList.remove("paused");rvv.poster=`reels/${x[0]}.webp`;rvv.src=`reels/${x[0]}.mp4`;rvs.value=0;rvs.style.setProperty("--p","0%");capRV();playRV()}
-function openRV(i){ri=i;rFocus=i;rv.hidden=false;document.body.style.overflow="hidden";showRV();document.getElementById("rvx").focus()}
-function stepRV(d){ri=(ri+d+R.length)%R.length;showRV()}
-function closeRV(){rvv.pause();rvv.removeAttribute("src");rvv.load();rv.hidden=true;document.body.style.overflow="";rg.children[rFocus].focus({preventScroll:true})}
+function showRV(){const x=RL[ri];rvscr.classList.toggle("wide",RL===O);rvscr.classList.remove("paused");rvv.poster=`reels/${x[0]}.webp`;rvv.src=`reels/${x[0]}.mp4`;rvs.value=0;rvs.style.setProperty("--p","0%");capRV();playRV()}
+function openRV(A,i,b){RL=A;ri=i;rFocus=b;rv.hidden=false;document.body.style.overflow="hidden";showRV();document.getElementById("rvx").focus()}
+function stepRV(d){ri=(ri+d+RL.length)%RL.length;showRV()}
+function closeRV(){rvv.pause();rvv.removeAttribute("src");rvv.load();rv.hidden=true;document.body.style.overflow="";rFocus.isConnected&&rFocus.focus({preventScroll:true})}
 const toggleRV=()=>rvv.paused?playRV():rvv.pause();
 rvv.onclick=toggleRV;
 rvv.onplay=()=>rvscr.classList.remove("paused");rvv.onpause=()=>{if(!rv.hidden&&!rvv.ended)rvscr.classList.add("paused")};
