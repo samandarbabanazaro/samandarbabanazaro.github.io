@@ -154,6 +154,8 @@ footer{padding-block:90px calc(40px + env(safe-area-inset-bottom,0px))}
 .car-nav{margin-left:auto;display:flex;gap:8px}
 .grid.carousel.bbook{grid-auto-columns:minmax(260px,calc((100% - 28px)/3))}
 .grid.bbook .tile img{aspect-ratio:16/9;object-fit:cover}
+.grid.bbk{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:600px){.grid.bbk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .car-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px}
 .grid.banners .tile.wide{grid-column:auto}
 .grid:has(+.sub-head){padding-bottom:30px} /* горизонтальные баннеры занимают две колонки */
@@ -399,7 +401,7 @@ const T={
   c_h:"Нужен визуал для tech-проекта?",c_p:"Напишите мне в Telegram или позвоните, обсудим задачу и сроки.",
   copy:"копировать",copied:"скопировано",copy_t:"Скопировать номер",foot1:"© 2026 Самандар",foot2:"Кибербезопасность · Технологии",
   works:"работ",project:"Проект",back:"← Все проекты",task:"Задача",did:"Что я сделал",fmt:"Форматы",
-  bb:"Брендбук",bb_f:"логотип, цвета, шрифт и применение",car:"Карусель",car_f:"слайды по порядку",ban:"Баннеры для Telegram",ban_f:"формат 16:9",st:"Сторис",st_f:"формат 9:16",rl:"Обложки Reels",rl_f:"формат 9:16",
+  bb:"Брендбук",bb_f:"логотип, цвета, шрифт и применение",bb_sh:"стеклянный стиль",bb_v5:"финальная версия",bb_so:"стиль Solace",bb_kv:"логотип и стиль",bb_kv_f:"логотип, построение, варианты и правила",car:"Карусель",car_f:"слайды по порядку",ban:"Баннеры для Telegram",ban_f:"формат 16:9",st:"Сторис",st_f:"формат 9:16",rl:"Обложки Reels",rl_f:"формат 9:16",
   prev:"Назад",next:"Дальше",close:"Закрыть",zin:"Приблизить",zout:"Отдалить",view:"Просмотр работы",behance:"Все мои проекты можно посмотреть на Behance ↗",lang:"Язык"},
  uz:{title:"Samandar — portfolio",nav_work:"Loyihalar",nav_about:"Men haqimda",nav_reels:"Reels",reels_h:"Logo animatsiyalari",reels_p:"O'zbekistonning taniqli kompaniyalari uchun 18 ta konsept-rils. O'z tashabbusim bilan yaratganman. Ovozi bilan ko'rish uchun istalganini bosing.",orb_h:"Orbia uchun videolar",orb_f:"3 ta video · 16:9 format",reel_view:"Videoni ko'rish",seek:"Oldinga yoki orqaga o'tkazish",snd_on:"Ovozni yoqish",snd_off:"Ovozni o'chirish",nav_contact:"Aloqa",cta:"Bog'lanish ↗",
   eyebrow:"Samandar · grafik dizayner",h1:"Media va&nbsp;texnologiyalar uchun dizayn",
@@ -411,7 +413,7 @@ const T={
   c_h:"Tech-loyihangiz uchun vizual kerakmi?",c_p:"Telegramda yozing yoki qo'ng'iroq qiling, vazifa va muddatlarni kelishib olamiz.",
   copy:"nusxa olish",copied:"nusxa olindi",copy_t:"Raqamdan nusxa olish",foot1:"© 2026 Samandar",foot2:"Kiberxavfsizlik · Texnologiyalar",
   works:"ta ish",project:"Loyiha",back:"← Barcha loyihalar",task:"Vazifa",did:"Nima qildim",fmt:"Formatlar",
-  bb:"Brendbuk",bb_f:"logo, ranglar, shrift va qo'llanish",car:"Karusel",car_f:"slaydlar ketma-ket",ban:"Telegram uchun bannerlar",ban_f:"16:9 format",st:"Storislar",st_f:"9:16 format",rl:"Reels muqovalari",rl_f:"9:16 format",
+  bb:"Brendbuk",bb_f:"logo, ranglar, shrift va qo'llanish",bb_sh:"shisha uslub",bb_v5:"yakuniy versiya",bb_so:"Solace uslubi",bb_kv:"logo va uslub",bb_kv_f:"logo, qurilish, variantlar va qoidalar",car:"Karusel",car_f:"slaydlar ketma-ket",ban:"Telegram uchun bannerlar",ban_f:"16:9 format",st:"Storislar",st_f:"9:16 format",rl:"Reels muqovalari",rl_f:"9:16 format",
   prev:"Oldingi",next:"Keyingi",close:"Yopish",zin:"Kattalashtirish",zout:"Kichraytirish",view:"Ishni ko'rish",behance:"Barcha loyihalarimni Behance'da ko'rishingiz mumkin ↗",lang:"Til"},
  en:{title:"Samandar — portfolio",nav_work:"Projects",nav_about:"About",nav_reels:"Reels",reels_h:"Logo animation",reels_p:"18 concept reels for well-known companies in Uzbekistan, made on my own initiative. Tap any of them to watch with sound.",orb_h:"Videos for Orbia",orb_f:"3 videos · 16:9 format",reel_view:"Video preview",seek:"Seek",snd_on:"Turn sound on",snd_off:"Turn sound off",nav_contact:"Contact",cta:"Get in touch ↗",
   eyebrow:"Samandar · graphic designer",h1:"Design for media and&nbsp;technology",
@@ -423,7 +425,7 @@ const T={
   c_h:"Need visuals for a tech project?",c_p:"Message me on Telegram or call, and we'll discuss the task and timing.",
   copy:"copy",copied:"copied",copy_t:"Copy number",foot1:"© 2026 Samandar",foot2:"Cybersecurity · Technology",
   works:"works",project:"Project",back:"← All projects",task:"Task",did:"What I did",fmt:"Formats",
-  bb:"Brand book",bb_f:"logo, colours, type and usage",car:"Carousel",car_f:"slides in order",ban:"Telegram banners",ban_f:"16:9 format",st:"Stories",st_f:"9:16 format",rl:"Reels covers",rl_f:"9:16 format",
+  bb:"Brand book",bb_f:"logo, colours, type and usage",bb_sh:"glass style",bb_v5:"final version",bb_so:"Solace style",bb_kv:"logo and style",bb_kv_f:"logo, construction, variants and rules",car:"Carousel",car_f:"slides in order",ban:"Telegram banners",ban_f:"16:9 format",st:"Stories",st_f:"9:16 format",rl:"Reels covers",rl_f:"9:16 format",
   prev:"Previous",next:"Next",close:"Close",zin:"Zoom in",zout:"Zoom out",view:"Work preview",behance:"See all my projects on Behance ↗",lang:"Language"}
 };
 const TT={
@@ -475,7 +477,7 @@ document.getElementById("phone").onclick=()=>{const h=document.getElementById("p
 let list=[],li=0,lastFocus=null;
 const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg"),lbcap=document.getElementById("lbcap");
 function openLB(arr,i){list=arr;li=i;lastFocus=document.activeElement;showLB();lb.hidden=false;document.getElementById("lbx").focus()}
-function showLB(){zreset();const w=list[li];lbimg.src=w[3]==="bb"?`img/bb/b${String(w[4]).padStart(2,"0")}.webp`:src(w[0],"w");lbimg.alt=title(w);lbcap.textContent=`${{k:"KIBERTOJ",r:"REDBYTE",i:"INFOSEC BLOG",q:"KVANT",c:"CRYPTOMAN",o:"ORBIA",p:"ORBIA V2"}[w[2]]} · ${title(w)}  (${li+1}/${list.length})`}
+function showLB(){zreset();const w=list[li];lbimg.src=w[3]==="bb"?`img/bb/${w[5]}/b${String(w[4]).padStart(2,"0")}.webp`:src(w[0],"w");lbimg.alt=title(w);lbcap.textContent=`${{k:"KIBERTOJ",r:"REDBYTE",i:"INFOSEC BLOG",q:"KVANT",c:"CRYPTOMAN",o:"ORBIA",p:"ORBIA V2"}[w[2]]} · ${title(w)}  (${li+1}/${list.length})`}
 function step(d){li=(li+d+list.length)%list.length;showLB()}
 function closeLB(){lb.hidden=true;lastFocus&&lastFocus.focus()}
 document.getElementById("lbx").onclick=closeLB;
@@ -535,8 +537,12 @@ const pv=document.getElementById("pview");
 let scrollBefore=0;
 const block=(p,k,hd,f,cls)=>{const n=p.items.filter(w=>w[3]===k).length;
   return n?`<div class="sub-head"><h3>${hd}</h3><span>${n} · ${f}</span>${k==="k"?`<span class="car-nav"><button type="button" class="car-btn" data-d="-1" aria-label="${t("prev")}">←</button><button type="button" class="car-btn" data-d="1" aria-label="${t("next")}">→</button></span>`:""}</div><div class="grid ${cls}">${p.items.map((w,i)=>w[3]===k?tile(w,i):"").join("")}</div>`:""};
-const BBN=38,bbList=()=>Array.from({length:BBN},(_,i)=>["bb"+(i+1),t("bb"),"o","bb",i+1]);
-const bbBlock=()=>`<div class="sub-head"><h3>${t("bb")}</h3><span>${BBN} · ${t("bb_f")}</span><span class="car-nav"><button type="button" class="car-btn" data-d="-1" aria-label="${t("prev")}">←</button><button type="button" class="car-btn" data-d="1" aria-label="${t("next")}">→</button></span></div><div class="grid carousel bbook">${bbList().map((w,i)=>`<button class="tile bbt" data-i="${i}"><img src="img/bb/s${String(w[4]).padStart(2,"0")}.webp" alt="${w[1]} ${w[4]}" loading="lazy" width="480" height="270"><span>${w[4]} / ${BBN}</span></button>`).join("")}</div>`;
+const BOOKS={orbia:[{k:"sh",n:38},{k:"v5",n:41},{k:"so",n:38}],kvant:[{k:"kv",n:5,tall:1}]};
+const pad2=n=>String(n).padStart(2,"0");
+const bbList=(b,pn)=>Array.from({length:b.n},(_,i)=>["bb"+b.k+(i+1),`${t("bb")} · ${t("bb_"+b.k)}`,pn,"bb",i+1,b.k]);
+const bbBlock=(id,pn)=>(BOOKS[id]||[]).map((b,bi)=>{const l=bbList(b,pn);
+  return `<div class="sub-head"><h3>${t("bb")} · ${t("bb_"+b.k)}</h3><span>${b.n} · ${t(b.tall?"bb_kv_f":"bb_f")}</span>${b.tall?"":`<span class="car-nav"><button type="button" class="car-btn" data-d="-1" aria-label="${t("prev")}">←</button><button type="button" class="car-btn" data-d="1" aria-label="${t("next")}">→</button></span>`}</div>`+
+  `<div class="grid ${b.tall?"bbk":"carousel bbook"}">${l.map((w,i)=>`<button class="tile bbt" data-b="${bi}" data-i="${i}"><img src="img/bb/${b.k}/s${pad2(w[4])}.webp" alt="${w[1]} ${w[4]}" loading="lazy"><span>${w[4]} / ${b.n}</span></button>`).join("")}</div>`}).join("");
 const tile=(w,i)=>`<button class="tile" data-i="${i}"><img src="${src(w[0],"w")}" alt="${title(w)}" loading="lazy" onload="if(this.naturalWidth/this.naturalHeight>1.2)this.parentNode.classList.add('wide')"><span>${title(w)}</span></button>`;
 function route(){
   const id=location.hash.slice(1),p=P[id];
@@ -545,11 +551,11 @@ function route(){
   pv.innerHTML=`<div class="bar wrap"><div class="inner"><button class="back" id="back">${t("back")}</button><span class="logo"><i style="background:${p.c}"></i>${p.name}</span></div></div>
   <div class="wrap"><div class="inner"><div class="phead"><p class="eyebrow">${t("project")} · ${p.items.length} ${t("works")}</p><h2>${p.name}</h2><p>${pf(id,"desc")}</p><dl class="case"><div><dt>${t("task")}</dt><dd>${pf(id,"task")}</dd></div><div><dt>${t("did")}</dt><dd>${pf(id,"did")}</dd></div><div><dt>${t("fmt")}</dt><dd>${pf(id,"fmt")}</dd></div></dl></div>
   <div class="grid">${p.items.map((w,i)=>w[3]?"":tile(w,i)).join("")}</div>
-  ${block(p,"k",t("car"),t("car_f"),"carousel")}${block(p,"b",t("ban"),t("ban_f"),"banners")}${block(p,"s",t("st"),t("st_f"),"stories")}${block(p,"v",t("rl"),t("rl_f"),"stories reels")}${id==="orbia"?bbBlock():""}</div></div>`;
+  ${block(p,"k",t("car"),t("car_f"),"carousel")}${block(p,"b",t("ban"),t("ban_f"),"banners")}${block(p,"s",t("st"),t("st_f"),"stories")}${block(p,"v",t("rl"),t("rl_f"),"stories reels")}${bbBlock(id,{orbia:"o",kvant:"q"}[id])}</div></div>`;
   pv.hidden=false;pv.scrollTop=0;document.body.style.overflow="hidden";
   pv.querySelector("#back").onclick=()=>{location.hash="work"};
   pv.querySelectorAll(".tile:not(.bbt)").forEach(t=>t.onclick=()=>openLB(p.items,+t.dataset.i));
-  const bbl=bbList();pv.querySelectorAll(".tile.bbt").forEach(t=>t.onclick=()=>openLB(bbl,+t.dataset.i));
+  pv.querySelectorAll(".tile.bbt").forEach(el=>el.onclick=()=>{const b=BOOKS[id][+el.dataset.b];openLB(bbList(b,{orbia:"o",kvant:"q"}[id]),+el.dataset.i)});
   pv.querySelectorAll(".grid.carousel").forEach(car=>{const go=d=>{const w=car.querySelector(".tile").offsetWidth+12;car.scrollBy({left:d*w,behavior:reduce?"auto":"smooth"})};
     car.previousElementSibling.querySelectorAll(".car-btn").forEach(b=>b.onclick=()=>go(+b.dataset.d));
     car.tabIndex=0;car.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});});
